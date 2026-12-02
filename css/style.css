@@ -1,0 +1,591 @@
+:root {
+  --bg-dark: #0c1411;
+  --panel-bg: #15231e;
+  --panel-border: rgba(255, 255, 255, 0.14);
+  --text-main: #f2f6f4;
+  --text-muted: #a9bdb4;
+  --accent-green: #2ecc71;
+  --accent-green-dark: #1e8449;
+  --accent-blue: #3498db;
+  --accent-gold: #f1c40f;
+  --accent-orange: #e67e22;
+  --accent-red: #e74c3c;
+  --whatsapp-green: #25d366;
+  --whatsapp-dark: #128c7e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top, #172821 0%, var(--bg-dark) 75%);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 960px;
+  height: 100dvh;
+  max-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 8px 12px;
+  overflow: hidden;
+}
+
+/* Cabeçalho fixo */
+.game-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 7px 14px;
+}
+
+.brand-block h1 {
+  font-size: clamp(1rem, 2.2vw, 1.3rem);
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge-alt {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #121915;
+  background: var(--accent-gold);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.subtitle {
+  font-size: clamp(0.72rem, 1.5vw, 0.82rem);
+  color: var(--text-muted);
+}
+
+.stage-checkpoints {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.stage-checkpoints .cp {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.stage-checkpoints .cp.active {
+  background: var(--accent-green);
+  color: #0b1610;
+  border-color: var(--accent-green);
+}
+
+/* HUD com barras de Energia e Hidratação sempre visíveis */
+.hud-panel {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(72px, auto)) 1.6fr repeat(2, minmax(125px, 1fr));
+  align-items: center;
+  gap: 10px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hud-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #d6e4de;
+}
+
+.hud-value {
+  font-size: 0.95rem;
+}
+
+.accent-gold {
+  color: var(--accent-gold);
+}
+
+.hud-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.hud-progress-meta strong {
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.meter-track {
+  height: 11px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.14s ease-out;
+}
+
+.stage-fill {
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+}
+
+.energy-fill {
+  background: linear-gradient(90deg, #e67e22, #f1c40f);
+  box-shadow: 0 0 8px rgba(241, 196, 15, 0.45);
+}
+
+.water-fill {
+  background: linear-gradient(90deg, #1b6ca8, #38bdf8);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
+}
+
+.meter-energy.low .energy-fill,
+.meter-water.low .water-fill {
+  background: linear-gradient(90deg, #c0392b, #ff5252);
+  box-shadow: 0 0 10px rgba(231, 76, 60, 0.7);
+}
+
+/* Área do Canvas e Modais */
+.canvas-wrapper {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 165px;
+  width: 100%;
+  background: #0e1915;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Modais com cabeçalho e rodapé fixos + corpo rolável */
+.overlay-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(7, 13, 10, 0.84);
+  backdrop-filter: blur(4px);
+  z-index: 20;
+}
+
+.overlay-screen.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 610px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #14221d;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.modal-header {
+  flex-shrink: 0;
+  padding: 12px 16px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #172721;
+}
+
+.modal-header h2 {
+  font-size: clamp(1rem, 2.3vw, 1.3rem);
+  line-height: 1.25;
+  margin-top: 4px;
+}
+
+.modal-submeta {
+  font-size: 0.8rem;
+  color: var(--accent-gold);
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+.modal-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(46, 204, 113, 0.16);
+  color: var(--accent-green);
+}
+
+.danger-tag {
+  background: rgba(231, 76, 60, 0.2);
+  color: #ff7675;
+}
+
+.summit-tag {
+  background: rgba(241, 196, 15, 0.2);
+  color: var(--accent-gold);
+}
+
+.modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: clamp(0.84rem, 1.7vw, 0.94rem);
+  line-height: 1.48;
+  color: var(--text-main);
+}
+
+.modal-body::-webkit-scrollbar {
+  width: 7px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+}
+
+.info-box {
+  background: rgba(52, 152, 219, 0.12);
+  border-left: 3px solid var(--accent-blue);
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.tip-box {
+  background: rgba(241, 196, 15, 0.12);
+  border-left: 3px solid var(--accent-gold);
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  color: #fceea7;
+}
+
+.controls-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  background: rgba(0, 0, 0, 0.22);
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+  background: #24362f;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.summary-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.summary-card span {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.summary-card strong {
+  font-size: 1rem;
+  color: var(--accent-gold);
+}
+
+.modal-footer {
+  flex-shrink: 0;
+  padding: 10px 16px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #172721;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-whatsapp {
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--accent-green);
+  color: #09140e;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.07);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.btn-whatsapp {
+  background: var(--whatsapp-green);
+  color: #071910;
+}
+
+.btn-whatsapp:hover {
+  background: var(--whatsapp-dark);
+  color: #fff;
+}
+
+/* Barra da Mochila (Barra de Proteína e Água da Bolsa) */
+.backpack-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 9px;
+  padding: 6px 10px;
+}
+
+.backpack-title {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.bag-btn {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: clamp(0.72rem, 1.6vw, 0.84rem);
+  font-weight: 800;
+  color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+
+.protein-btn {
+  background: linear-gradient(135deg, #7e4a1c, #b96d27);
+  border-color: rgba(243, 156, 18, 0.55);
+}
+
+.water-btn {
+  background: linear-gradient(135deg, #164e78, #2478b5);
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+.bag-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.bag-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.bag-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Rodapé fixo de controles de movimento */
+.touch-controls {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  gap: 8px;
+}
+
+.touch-btn {
+  padding: 10px 8px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #1b2d26;
+  color: var(--text-main);
+  font-size: clamp(0.75rem, 1.8vw, 0.88rem);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.touch-btn.walk-touch {
+  background: #1d4c6b;
+  border-color: var(--accent-blue);
+}
+
+.touch-btn.walk-touch.active,
+.touch-btn.walk-touch:active {
+  background: var(--accent-blue);
+  color: #fff;
+}
+
+.touch-btn.primary-touch {
+  background: var(--accent-green-dark);
+  border-color: var(--accent-green);
+}
+
+.touch-btn:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 720px) {
+  .hud-panel {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    padding: 6px 10px;
+  }
+
+  .hud-progress-box {
+    grid-column: 1 / -1;
+  }
+
+  .stage-checkpoints .cp {
+    width: 22px;
+    height: 22px;
+    font-size: 0.72rem;
+  }
+
+  .backpack-title {
+    display: none;
+  }
+}
+
+@media (max-height: 620px) {
+  .app-container {
+    gap: 4px;
+    padding: 5px 8px;
+  }
+
+  .game-header {
+    padding: 5px 10px;
+  }
+
+  .subtitle {
+    display: none;
+  }
+
+  .hud-panel {
+    padding: 5px 8px;
+    gap: 5px;
+  }
+
+  .backpack-bar {
+    padding: 4px 8px;
+  }
+
+  .bag-btn {
+    padding: 5px 8px;
+  }
+
+  .touch-btn {
+    padding: 7px 6px;
+  }
+}

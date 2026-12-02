@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pico Paraná (1.877m) — Expedição Interativa</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Cabeçalho fixo do jogo -->
+    <header class="game-header">
+      <div class="brand-block">
+        <h1>Pico Paraná <span class="badge-alt">1.877m</span></h1>
+        <p class="subtitle">Serra do Ibitiraquire • Ponto mais alto do Sul do Brasil</p>
+      </div>
+
+      <nav class="stage-checkpoints" aria-label="Etapas da subida">
+        <span class="cp active" data-step="1" title="Etapa 1: Morro Getúlio">1</span>
+        <span class="cp" data-step="2" title="Etapa 2: Bifurcações e A1">2</span>
+        <span class="cp" data-step="3" title="Etapa 3: Grampos e Cordas">3</span>
+        <span class="cp" data-step="4" title="Etapa 4: Acampamento A2">4</span>
+        <span class="cp" data-step="5" title="Etapa 5: Cume 1.877m">5</span>
+      </nav>
+    </header>
+
+    <!-- HUD de telemetria e barras de Energia e Hidratação -->
+    <section class="hud-panel" aria-label="Indicadores da trilha">
+      <div class="hud-item">
+        <span class="hud-label">ETAPA</span>
+        <strong class="hud-value" id="hud-etapa">1 / 5</strong>
+      </div>
+
+      <div class="hud-item">
+        <span class="hud-label">ALTITUDE</span>
+        <strong class="hud-value accent-gold" id="hud-altitude">1.050m</strong>
+      </div>
+
+      <div class="hud-item hud-progress-box">
+        <div class="hud-progress-meta">
+          <span id="hud-etapa-nome">Etapa 1: Base e Subida Inicial (Morro do Getúlio)</span>
+          <strong id="hud-distancia">0m / 1200m</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill stage-fill" id="hud-stage-bar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="hud-item hud-meter-box meter-energy">
+        <div class="hud-progress-meta">
+          <span class="hud-label">⚡ ENERGIA</span>
+          <strong id="hud-energia-txt">100%</strong>
+        </div>
+        <div class="progress-track meter-track">
+          <div class="progress-fill energy-fill" id="hud-energia-bar" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <div class="hud-item hud-meter-box meter-water">
+        <div class="hud-progress-meta">
+          <span class="hud-label">💧 HIDRATAÇÃO</span>
+          <strong id="hud-agua-txt">100%</strong>
+        </div>
+        <div class="progress-track meter-track">
+          <div class="progress-fill water-fill" id="hud-agua-bar" style="width: 100%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Área principal do Canvas e Modais -->
+    <main class="canvas-wrapper">
+      <canvas id="gameCanvas" width="880" height="440"></canvas>
+
+      <!-- Modal Inicial -->
+      <div class="overlay-screen" id="screen-start">
+        <div class="modal-card">
+          <div class="modal-header">
+            <span class="modal-tag">EXPEDIÇÃO SERRA DO IBITIRAQUIRE</span>
+            <h2>Subida ao Pico Paraná (1.877m)</h2>
+          </div>
+
+          <div class="modal-body">
+            <p>
+              Encare as 5 etapas clássicas até o ponto culminante da Região Sul do Brasil,
+              passando por mata atlântica úmida, bifurcações, paredão de grampos de ferro e
+              cordas fixas, Acampamento A2, campos de altitude e o patamar do cume.
+            </p>
+            <p class="info-box">
+              <strong>Mochila &amp; Ritmo:</strong> segure <strong>ANDAR</strong> (<kbd>→</kbd> ou
+              <kbd>D</kbd>) para caminhar e acelerar gradualmente. Monitore suas barras de
+              <strong>Energia</strong> e <strong>Hidratação</strong> e consuma
+              <strong>Barras de Proteína</strong> (<kbd>1</kbd> / <kbd>Q</kbd>) ou
+              <strong>Água da Bolsa</strong> (<kbd>2</kbd> / <kbd>E</kbd>) quando precisar!
+            </p>
+            <div class="controls-legend">
+              <div><kbd>→</kbd> / <kbd>D</kbd> Caminha e acelera</div>
+              <div><kbd>↑</kbd> / <kbd>ESPAÇO</kbd> Pular obstáculos</div>
+              <div><kbd>↓</kbd> / <kbd>S</kbd> Agachar / Firmar no grampo</div>
+              <div><kbd>1</kbd> / <kbd>Q</kbd> Comer Barra de Proteína</div>
+              <div><kbd>2</kbd> / <kbd>E</kbd> Beber Água da Bolsa</div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn-primary" id="btn-start">Iniciar Subida</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal de Introdução da Nova Etapa (Rolável) -->
+      <div class="overlay-screen hidden" id="screen-stage">
+        <div class="modal-card">
+          <div class="modal-header">
+            <span class="modal-tag" id="modal-stage-tag">NOVA ETAPA 2/5</span>
+            <h2 id="modal-stage-title">Bifurcações e Acampamento A1</h2>
+            <p class="modal-submeta" id="modal-stage-alt">Altitude: 1.480m → 1.560m</p>
+          </div>
+
+          <div class="modal-body" id="modal-stage-scroll">
+            <p id="modal-stage-desc"></p>
+            <div class="info-box" id="modal-stage-real-info"></div>
+            <p class="tip-box" id="modal-stage-tip"></p>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn-primary" id="btn-next-stage">Iniciar Nova Etapa</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal de Fim por Energia / Hidratação (Rolável) -->
+      <div class="overlay-screen hidden" id="screen-gameover">
+        <div class="modal-card">
+          <div class="modal-header">
+            <span class="modal-tag danger-tag">PAUSA NA TRILHA</span>
+            <h2>Ritmo Interrompido na Montanha</h2>
+          </div>
+
+          <div class="modal-body">
+            <p id="gameover-reason">
+              Seu cantil ou sua reserva de energia chegou ao limite antes de concluir o trecho.
+            </p>
+            <p class="tip-box">
+              Dica: use os suprimentos da sua mochila (<strong>Barra de Proteína</strong> e
+              <strong>Água da Bolsa</strong>) durante a subida e colete itens na trilha para
+              reabastecer seu estoque!
+            </p>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn-primary" id="btn-retry-stage">Tentar Etapa Novamente</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal de Vitória no Cume (Rolável) -->
+      <div class="overlay-screen hidden" id="screen-victory">
+        <div class="modal-card">
+          <div class="modal-header">
+            <span class="modal-tag summit-tag">CUME ALCANÇADO • 1.877m</span>
+            <h2>Parabéns! Você Chegou ao Pico Paraná!</h2>
+          </div>
+
+          <div class="modal-body">
+            <p>
+              A inclinação suavizou no patamar do cume e você completou as 5 etapas até o ponto
+              mais alto do Sul do Brasil, com vista para a Serra do Ibitiraquire.
+            </p>
+
+            <div class="summary-grid">
+              <div class="summary-card">
+                <span>TEMPO TOTAL</span>
+                <strong id="final-time">00:00</strong>
+              </div>
+              <div class="summary-card">
+                <span>ITENS COLETADOS</span>
+                <strong id="final-items">0</strong>
+              </div>
+              <div class="summary-card">
+                <span>ALTITUDE MÁXIMA</span>
+                <strong>1.877m</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <a
+              class="btn-whatsapp"
+              id="btn-whatsapp"
+              href="https://api.whatsapp.com/send?phone=5542999095468&text=Ol%C3%A1%20Binotto!%20Conclu%C3%AD%20as%205%20etapas%20da%20trilha%20e%20alcancei%20o%20cume%20do%20Pico%20Paran%C3%A1%20(1.877m)!"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Fale com o Binotto pelo Whatsapp
+            </a>
+            <button type="button" class="btn-secondary" id="btn-restart-all">Jogar Novamente</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Barra da Mochila (Consumo de Barra de Proteína e Água da Bolsa) -->
+    <section class="backpack-bar" aria-label="Suprimentos da mochila">
+      <span class="backpack-title">🎒 MOCHILA:</span>
+      <button type="button" class="bag-btn protein-btn" id="btn-use-protein" title="Comer Barra de Proteína (Tecla 1 ou Q)">
+        🍫 BARRA PROTEÍNA (<strong id="bag-protein-count">3</strong>) <kbd>1</kbd>
+      </button>
+      <button type="button" class="bag-btn water-btn" id="btn-use-water" title="Beber Água da Bolsa (Tecla 2 ou E)">
+        🧴 ÁGUA DA BOLSA (<strong id="bag-water-count">3</strong>) <kbd>2</kbd>
+      </button>
+    </section>
+
+    <!-- Rodapé fixo de controles de movimento -->
+    <footer class="touch-controls" aria-label="Controles de movimento">
+      <button type="button" class="touch-btn" id="touch-crouch">↓ AGACHAR / GRAMPO</button>
+      <button type="button" class="touch-btn walk-touch" id="touch-walk">→ ANDAR</button>
+      <button type="button" class="touch-btn primary-touch" id="touch-jump">↑ PULAR</button>
+    </footer>
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+{
+  "montanha": "Pico Paraná",
+  "serra": "Serra do Ibitiraquire",
+  "localizacao": "Campina Grande do Sul / Antonina — Paraná, Brasil",
+  "altitude_maxima_metros": 1877,
+  "etapas": [
+    {
+      "id": 1,
+      "nome": "Base e Subida Inicial (Morro do Getúlio)",
+      "altitude_inicio": 1050,
+      "altitude_fim": 1480,
+      "distancia_meta": 1200,
+      "inclinacao_graus": 45,
+      "bioma": "mata_atlantica",
+      "clima": "umido",
+      "velocidade_base": 3.4,
+      "consumo_agua_base": 0.042,
+      "consumo_energia_base": 0.032,
+      "descricao": "Saída da região da Fazenda Pico Paraná em direção ao Morro do Getúlio, em mata atlântica úmida com raízes expostas, lama e subida constante.",
+      "info_real": "Na Serra do Ibitiraquire (divisa entre Campina Grande do Sul e Antonina — PR), a aproximação inicial percorre floresta ombrófila densa e úmida até o Morro do Getúlio (~1.480m), exigindo ritmo firme e atenção ao solo úmido e escorregadio.",
+      "dica_trilha": "Segure ANDAR (→ ou D) para avançar e ganhar ritmo. Pule raízes/lama ou agache em galhos baixos.",
+      "obstaculos": [
+        "raiz",
+        "lama",
+        "galho_baixo"
+      ],
+      "itens": [
+        "agua",
+        "lanche"
+      ],
+      "cor_ceu_topo": "#1b3326",
+      "cor_ceu_base": "#2d4c39",
+      "cor_terreno": "#3b2818"
+    },
+    {
+      "id": 2,
+      "nome": "Bifurcações, Mata Densa e Acampamento A1",
+      "altitude_inicio": 1480,
+      "altitude_fim": 1560,
+      "distancia_meta": 1400,
+      "inclinacao_graus": 42,
+      "bioma": "riachos_bifurcacao",
+      "clima": "neblina_leve",
+      "velocidade_base": 3.6,
+      "consumo_agua_base": 0.038,
+      "consumo_energia_base": 0.038,
+      "descricao": "Trecho de mata densa com árvores altas, bifurcações da trilha e passagens por riachos até o Acampamento A1.",
+      "info_real": "Após o Morro do Getúlio, a trilha atravessa bifurcações importantes do complexo do Ibitiraquire — como o desvio para o Pico Itapiroca — e passa por pontos de água e riachos antes do Acampamento A1, área tradicional de pausa e reabastecimento.",
+      "dica_trilha": "Colete água pura (H2O) e energia (+E) sem perder o ritmo antes do paredão de grampos.",
+      "obstaculos": [
+        "pedra_molhada",
+        "lama",
+        "placa_bifurcacao"
+      ],
+      "itens": [
+        "agua_pura",
+        "lanche"
+      ],
+      "cor_ceu_topo": "#24423b",
+      "cor_ceu_base": "#496b62",
+      "cor_terreno": "#463525"
+    },
+    {
+      "id": 3,
+      "nome": "Paredão de Grampos de Ferro e Cordas",
+      "altitude_inicio": 1560,
+      "altitude_fim": 1730,
+      "distancia_meta": 1100,
+      "inclinacao_graus": 58,
+      "bioma": "paredao_grampos",
+      "clima": "vento_moderado",
+      "velocidade_base": 3.0,
+      "consumo_agua_base": 0.052,
+      "consumo_energia_base": 0.06,
+      "descricao": "Trecho íngreme e técnico na rocha com grampos de ferro e cordas fixas até a região do Acampamento A2.",
+      "info_real": "A subida ao Pico Paraná é marcante pelos trechos técnicos com grampos metálicos chumbados na rocha e cordas fixas em setores expostos e inclinados. Exige atenção à pegada, controle do esforço e boa hidratação.",
+      "dica_trilha": "Use Agachar / Grampo (↓ ou S) para firmar a pegada contra o vento e pule rochas soltas.",
+      "obstaculos": [
+        "rocha_solta",
+        "abismo_vento",
+        "grampo_escorregadio"
+      ],
+      "itens": [
+        "isotonico",
+        "barra_cereal"
+      ],
+      "cor_ceu_topo": "#2c3e50",
+      "cor_ceu_base": "#5d738a",
+      "cor_terreno": "#5c6268"
+    },
+    {
+      "id": 4,
+      "nome": "Acampamento A2 e Campos de Altitude",
+      "altitude_inicio": 1730,
+      "altitude_fim": 1820,
+      "distancia_meta": 1500,
+      "inclinacao_graus": 45,
+      "bioma": "campos_altitude",
+      "clima": "neblina_densa_vento",
+      "velocidade_base": 3.8,
+      "consumo_agua_base": 0.048,
+      "consumo_energia_base": 0.048,
+      "descricao": "Passagem pela área de barracas do Acampamento A2 e abertura para os campos de altitude sob neblina e vento.",
+      "info_real": "O Acampamento A2 funciona como base de acampamento para o ataque ao cume ao amanhecer. Acima da floresta, abre-se o ambiente dos campos de altitude, com neblina móvel e rajadas de vento na crista.",
+      "dica_trilha": "Agache durante rajadas de vento e mantenha energia e hidratação altas para o ataque final.",
+      "obstaculos": [
+        "rajada_vento",
+        "fenda_rocha",
+        "vegetacao_densa"
+      ],
+      "itens": [
+        "agua",
+        "lanche"
+      ],
+      "cor_ceu_topo": "#4b5d67",
+      "cor_ceu_base": "#8d99ae",
+      "cor_terreno": "#555e3b"
+    },
+    {
+      "id": 5,
+      "nome": "Ataque Final: Cume do Pico Paraná (1.877m)",
+      "altitude_inicio": 1820,
+      "altitude_fim": 1877,
+      "distancia_meta": 1300,
+      "inclinacao_graus": 45,
+      "bioma": "cume_rochoso",
+      "clima": "cristalino_altitude",
+      "velocidade_base": 3.5,
+      "consumo_agua_base": 0.055,
+      "consumo_energia_base": 0.065,
+      "descricao": "Trecho final em blocos de granito onde a subida suaviza até o patamar do cume a 1.877m.",
+      "info_real": "Com 1.877 metros de altitude, o Pico Paraná é o ponto mais alto da Região Sul do Brasil. Na chegada ao cume, a inclinação se achata no patamar rochoso, oferecendo ampla visão da Serra do Ibitiraquire e de cumes vizinhos como Caratuva e Taipabacu.",
+      "dica_trilha": "Mantenha o ritmo pelos blocos finais até o patamar nivelado do cume de 1.877m!",
+      "obstaculos": [
+        "bloco_granito",
+        "rajada_vento",
+        "fenda_rocha"
+      ],
+      "itens": [
+        "isotonico",
+        "barra_cereal"
+      ],
+      "cor_ceu_topo": "#0f2027",
+      "cor_ceu_base": "#2c5364",
+      "cor_terreno": "#6e7378"
+    }
+  ]
+}
